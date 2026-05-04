@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sushi Havana – Projet Gastronomique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #4008C73;
+    --teal: #008C73;
+    --coral: #FFB0B5;
+    --coral-accent: #FF6B6B;
+    --kraft: #E2CFC2;
+    --gold: #FFB000;
+    --dark: #1a1a1a;
+    --cream: #FAF6F0;
+    --text: #2d2d2d;
+    --white: #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #0a1a14;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url("assets/image_10.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.55;
+    transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes slowZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,60,40,0.3) 0%, rgba(0,20,15,0.7) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeInUp 1.2s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity:0; transform: translateY(40px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-logo {
+    margin-bottom: 1.5rem;
+  }
+
+  .logo-sushi {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .logo-havana {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(5rem, 12vw, 9rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 0.9;
+    display: block;
+    text-shadow: 0 4px 30px rgba(0,140,115,0.5);
+  }
+
+  .logo-flower {
+    display: inline-block;
+    color: #FF8FA0;
+    font-size: 1.5rem;
+    margin-left: 0.3rem;
+    vertical-align: super;
+  }
+
+  .hero-tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-top: 1rem;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  }
+
+  /* ===== TROPICAL DIVIDER ===== */
+  .tropical-divider {
+    background: var(--teal);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    overflow: hidden;
+  }
+
+  .tropical-divider span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    white-space: nowrap;
+  }
+
+  .divider-leaf {
+    color: rgba(255,255,255,0.4);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 6rem 2rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--teal);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--teal);
+  }
+
+  .section-body {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    font-weight: 300;
+    color: #555;
+    max-width: 640px;
+  }
+
+  /* ===== INTRO SPLIT ===== */
+  .intro-section {
+    background: var(--cream);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .intro-image {
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .intro-image:hover img {
+    transform: scale(1.04);
+  }
+
+  .intro-image-badge {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    background: var(--teal);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+  }
+
+  .intro-leaf-deco {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 4rem;
+    opacity: 0.15;
+    color: var(--teal);
+    transform: rotate(20deg);
+  }
+
+  /* ===== PACKAGING FULL ===== */
+  .packaging-section {
+    background: #0d1f17;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .packaging-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 85vh;
+  }
+
+  .packaging-image {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .packaging-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    transition: transform 1s ease;
+  }
+
+  .packaging-image:hover img {
+    transform: scale(1.04);
+  }
+
+  .packaging-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem;
+    background: linear-gradient(135deg, #0d1f17 0%, #0a2b1e 100%);
+    position: relative;
+  }
+
+  .packaging-content::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,140,115,0.15) 0%, transparent 70%);
+  }
+
+  .packaging-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .packaging-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .packaging-title em {
+    font-style: italic;
+    color: #7ecfc0;
+  }
+
+  .packaging-body {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 2rem;
+    max-width: 460px;
+  }
+
+  .packaging-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .tag {
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(0,140,115,0.4);
+    color: #7ecfc0;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ===== JUSTIFICATION ===== */
+  .justify-section {
+    background: var(--cream);
+  }
+
+  .justify-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .justify-points {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .justify-point {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .jp-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+
+  .jp-text {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #555;
+    font-weight: 400;
+    padding-top: 0.4rem;
+  }
+
+  .justify-image {
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: -20px 20px 60px rgba(0,0,0,0.1);
+  }
+
+  .justify-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .justify-image:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ===== CONCEPT / PRODUIT ===== */
+  .concept-section {
+    background: var(--teal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .concept-section::before {
+    content: 'SUSHI';
+    position: absolute;
+    font-family: 'Dancing Script', cursive;
+    font-size: 20rem;
+    color: rgba(255,255,255,0.04);
+    top: -3rem;
+    right: -3rem;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .concept-col .section-label {
+    color: var(--gold);
+  }
+
+  .concept-col .section-label::before {
+    background: var(--gold);
+  }
+
+  .concept-col .section-title {
+    color: white;
+  }
+
+  .concept-col .section-title em {
+    color: #7ecfc0;
+  }
+
+  .concept-col .section-body {
+    color: rgba(255,255,255,0.75);
+  }
+
+  .concept-pills {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.5rem 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .pill:hover {
+    background: rgba(255,255,255,0.22);
+  }
+
+  .concept-image {
+    overflow: hidden;
+    aspect-ratio: 1;
+    position: relative;
+  }
+
+  .concept-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .concept-image:hover img {
+    transform: scale(1.05);
+  }
+
+  /* ===== GAMME DE PRODUITS ===== */
+  .gamme-section {
+    background: #faf6f0;
+  }
+
+  .gamme-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .gamme-header .section-label {
+    justify-content: center;
+  }
+
+  .gamme-header .section-label::before {
+    display: none;
+  }
+
+  .gamme-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .gamme-card {
+    background: white;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+
+  .gamme-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  }
+
+  .gamme-card-image {
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .gamme-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .gamme-card:hover .gamme-card-image img {
+    transform: scale(1.06);
+  }
+
+  .gamme-card-body {
+    padding: 1.8rem;
+  }
+
+  .gamme-card-number {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+
+  .gamme-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+  }
+
+  .gamme-card-desc {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: #666;
+    font-weight: 300;
+  }
+
+  .gamme-card-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .gamme-card:hover .gamme-card-bar {
+    transform: scaleX(1);
+  }
+
+  /* ===== MODES DE VENTE ===== */
+  .vente-section {
+    background: #111a15;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vente-section::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--teal), var(--gold), var(--teal));
+  }
+
+  .vente-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .vente-content .section-label {
+    color: var(--gold);
+  }
+
+  .vente-content .section-label::before {
+    background: var(--gold);
+  }
+
+  .vente-content .section-title {
+    color: white;
+  }
+
+  .vente-content .section-title em {
+    color: #7ecfc0;
+  }
+
+  .vente-modes {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .vente-mode {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .vm-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: rgba(0,140,115,0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 50px;
+  }
+
+  .vm-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.4rem;
+  }
+
+  .vm-content p {
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  .vente-image {
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    position: relative;
+  }
+
+  .vente-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: transform 0.8s ease;
+  }
+
+  .vente-image:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ===== EXPÉRIENCE ===== */
+  .experience-section {
+    background: var(--cream);
+  }
+
+  .experience-fullimg {
+    width: 100%;
+    aspect-ratio: 21/9;
+    overflow: hidden;
+    margin-bottom: 5rem;
+    position: relative;
+  }
+
+  .experience-fullimg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+  }
+
+  .experience-fullimg:hover img {
+    transform: scale(1.03);
+  }
+
+  .experience-fullimg-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem 3rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+  }
+
+  .experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .experience-list {
+    margin-top: 2rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .experience-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  .experience-list li::before {
+    content: '◆';
+    color: var(--teal);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .experience-image {
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    box-shadow: 30px 30px 80px rgba(0,0,0,0.1);
+  }
+
+  .experience-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .experience-image:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ===== ESPACES ===== */
+  .espaces-section {
+    background: var(--teal);
+    padding: 5rem 2rem;
+  }
+
+  .espaces-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .espaces-header .section-label {
+    justify-content: center;
+    color: var(--gold);
+  }
+
+  .espaces-header .section-label::before {
+    display: none;
+  }
+
+  .espaces-header .section-title {
+    color: white;
+  }
+
+  .espaces-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+
+  .espace-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: background 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .espace-item:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-4px);
+  }
+
+  .espace-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .espace-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.4rem;
+  }
+
+  .espace-desc {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  /* ===== PRODUCTION ===== */
+  .production-section {
+    background: var(--cream);
+  }
+
+  .production-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .production-image {
+    overflow: hidden;
+    aspect-ratio: 1;
+    position: relative;
+  }
+
+  .production-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .production-image:hover img {
+    transform: scale(1.04);
+  }
+
+  .avantages-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .avantage-item {
+    background: white;
+    padding: 1.2rem;
+    border-left: 3px solid var(--teal);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .avantage-item h5 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.3rem;
+  }
+
+  .avantage-item p {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ===== ÉTAPES ===== */
+  .etapes-section {
+    background: #0d1f17;
+    padding: 6rem 2rem;
+  }
+
+  .etapes-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .etapes-header .section-label {
+    justify-content: center;
+    color: var(--gold);
+  }
+
+  .etapes-header .section-label::before {
+    display: none;
+  }
+
+  .etapes-header .section-title {
+    color: white;
+  }
+
+  .etapes-timeline {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+
+  .etapes-timeline::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(0,140,115,0.3);
+  }
+
+  .etape-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .etape-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--teal);
+    background: #0d1f17;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .etape-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .etape-desc {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  /* ===== DÉFIS ===== */
+  .defis-section {
+    background: #faf6f0;
+  }
+
+  .defis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .defis-list {
+    margin-top: 2rem;
+    list-style: none;
+  }
+
+  .defis-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    font-size: 0.9rem;
+    color: #555;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .defis-list li span.defi-icon {
+    color: var(--coral-accent);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .potentiel-box {
+    background: var(--teal);
+    padding: 2.5rem;
+    color: white;
+  }
+
+  .potentiel-box .section-label {
+    color: var(--gold);
+  }
+
+  .potentiel-box .section-label::before {
+    background: var(--gold);
+  }
+
+  .potentiel-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1.2rem;
+    line-height: 1.3;
+  }
+
+  .potentiel-box h3 em {
+    font-style: italic;
+    color: #7ecfc0;
+  }
+
+  .potentiel-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .potentiel-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+
+  .potentiel-list li::before {
+    content: '→';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* ===== ÉQUIPE ===== */
+  .equipe-section {
+    background: var(--cream);
+    text-align: center;
+  }
+
+  .equipe-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--teal);
+    margin-top: 1rem;
+    line-height: 1.2;
+  }
+
+  .equipe-body {
+    max-width: 560px;
+    margin: 1.5rem auto 0;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: #666;
+    font-weight: 300;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060e09;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--teal), transparent);
+  }
+
+  .footer-logo-sushi {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .footer-logo-havana {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: white;
+    display: block;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+  }
+
+  .footer-tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 2rem;
+  }
+
+  .footer-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 0 auto 1.5rem;
+  }
+
+  .footer-credit {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .intro-grid,
+    .justify-grid,
+    .packaging-inner,
+    .concept-grid,
+    .vente-grid,
+    .experience-grid,
+    .production-grid,
+    .defis-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .gamme-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .espaces-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .etapes-timeline {
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .etapes-timeline::before {
+      display: none;
+    }
+
+    .packaging-content {
+      padding: 3rem 2rem;
+    }
+
+    .packaging-image {
+      aspect-ratio: 4/3;
+    }
+
+    .experience-fullimg {
+      aspect-ratio: 4/3;
+    }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .fade-in-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .fade-in-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero" style="height:100vh; min-height:700px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#1a140a;">
+  <!-- Full-width logo image as hero background -->
+  <img src="assets/image_01.png" alt="Sushi Havana"
+    style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:0.97;">
+  <!-- Subtle gradient overlays: dark top band + dark bottom band for text legibility -->
+  <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(10,8,4,0.55) 0%, rgba(10,8,4,0.1) 30%, rgba(10,8,4,0.1) 65%, rgba(10,8,4,0.65) 100%); pointer-events:none;"></div>
+  <!-- Top eyebrow -->
+  <div style="position:absolute; top:0; left:0; right:0; display:flex; justify-content:center; padding:2.5rem 2rem; z-index:3;">
+    <p style="font-family:Montserrat,sans-serif; font-size:0.7rem; font-weight:600; letter-spacing:0.38em; text-transform:uppercase; color:rgba(255,255,255,0.82); text-shadow:0 2px 12px rgba(0,0,0,0.6); margin:0;">Complexe Havana &nbsp;·&nbsp; Projet Gastronomique</p>
+  </div>
+  <!-- Bottom tagline -->
+  <div style="position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:center; padding:2.5rem 2rem; z-index:3;">
+    <p style="font-family:Montserrat,sans-serif; font-size:0.7rem; font-weight:300; letter-spacing:0.32em; text-transform:uppercase; color:rgba(255,255,255,0.7); text-shadow:0 2px 12px rgba(0,0,0,0.6); margin:0;">The Havana Tropical Experience</p>
+  </div>
+  <!-- Scroll indicator -->
+  <div class="hero-scroll" style="z-index:4;">
+    <div class="scroll-line"></div>
+    <span>Découvrir</span>
+  </div>
+</section>
+
+<!-- ===== DIVIDER ===== -->
+<div class="tropical-divider">
+  <span class="divider-leaf">🌿</span>
+  <span>Nouvelle Unité Culinaire</span>
+  <span class="divider-leaf">✦</span>
+  <span>Gastronomie Innovante</span>
+  <span class="divider-leaf">✦</span>
+  <span>Expérience Distinctive</span>
+  <span class="divider-leaf">🌿</span>
+</div>
+
+<!-- ===== INTRODUCTION ===== -->
+<section class="intro-section">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text fade-in-left">
+        <p class="section-label">01 · Introduction</p>
+        <h2 class="section-title">Une nouvelle <em>vision</em> culinaire pour Havana</h2>
+        <p class="section-body">Dans le but d'élargir et de diversifier l'offre gastronomique du Complexe Havana, il est proposé de développer une nouvelle unité culinaire centrée sur la production et la commercialisation de sushi et de produits frais associés.</p>
+        <p class="section-body" style="margin-top:1rem;">Cette initiative répond à la nécessité de renforcer l'une des principales sources de revenus du complexe — la vente de nourriture — en intégrant une proposition innovante, attrayante et en phase avec les tendances actuelles de consommation.</p>
+      </div>
+      <div class="intro-image fade-in-right">
+        <img src="assets/image_02.jpg" alt="Sushi Havana expérience">
+        <div class="intro-image-badge">Expérience Lakeside</div>
+        <div class="intro-leaf-deco">🌿</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PACKAGING / IDENTITÉ ===== -->
+<div class="packaging-section">
+  <div class="packaging-inner">
+    <div class="packaging-image fade-in-left">
+      <img src="assets/image_03.jpg" alt="Sushi Havana Packaging">
+    </div>
+    <div class="packaging-content fade-in-right">
+      <p class="packaging-label">Identité · Packaging · Branding</p>
+      <h2 class="packaging-title">Une identité <em>tropicale</em> et mémorable</h2>
+      <p class="packaging-body">Le packaging Sushi Havana reflète l'essence du complexe : une fusion de nature, de modernité et d'expérience sensorielle. Chaque boîte raconte une histoire — celle d'un lieu unique où la forêt rencontre l'eau, et où la gastronomie devient souvenir.</p>
+      <div class="packaging-tags">
+        <span class="tag">Mix Box</span>
+        <span class="tag">Veggie Box</span>
+        <span class="tag">Party Box</span>
+        <span class="tag">Take-out</span>
+        <span class="tag">Baguettes incluses</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JUSTIFICATION ===== -->
+<section class="justify-section">
+  <div class="container">
+    <div class="justify-grid">
+      <div class="fade-in-left">
+        <p class="section-label">02 · Justification</p>
+        <h2 class="section-title">Pourquoi le <em>sushi</em> ?</h2>
+        <p class="section-body">Le secteur gastronomique représente une opportunité clé de croissance. Il existe actuellement une marge pour élargir l'offre sans générer de concurrence interne entre les différents points de vente.</p>
+        <div class="justify-points">
+          <div class="justify-point">
+            <div class="jp-icon">🌿</div>
+            <p class="jp-text">Ne concurrence pas l'offre existante — élargit la diversité du menu</p>
+          </div>
+          <div class="justify-point">
+            <div class="jp-icon">⭐</div>
+            <p class="jp-text">Ajoute de la valeur à l'expérience des visiteurs et répond à une demande actuelle du marché</p>
+          </div>
+          <div class="justify-point">
+            <div class="jp-icon">📈</div>
+            <p class="jp-text">Produit fortement positionné, avec une grande acceptation et une perception de qualité</p>
+          </div>
+          <div class="justify-point">
+            <div class="jp-icon">💚</div>
+            <p class="jp-text">Option stratégique pour augmenter les revenus du complexe</p>
+          </div>
+        </div>
+      </div>
+      <div class="justify-image fade-in-right">
+        <img src="assets/image_04.jpg" alt="Cena Havana">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCEPT ===== -->
+<section class="concept-section">
+  <div class="container">
+    <div class="concept-grid">
+      <div class="concept-col fade-in-left">
+        <p class="section-label">03 · Concept</p>
+        <h2 class="section-title">Un produit <em>simple,</em> efficace et évolutif</h2>
+        <p class="section-body">La proposition repose sur la création d'un produit simple, clair et bien défini, en évitant un menu trop étendu. L'objectif est de proposer un produit qui plaît au plus grand nombre, est facile à vendre, et maintient une qualité constante.</p>
+        <div class="concept-pills">
+          <span class="pill">Peu de variétés</span>
+          <span class="pill">Rotation élevée</span>
+          <span class="pill">Facilité de production</span>
+          <span class="pill">Faible gaspillage</span>
+          <span class="pill">Accessibilité des ingrédients</span>
+          <span class="pill">Bonne conservation</span>
+        </div>
+      </div>
+      <div class="concept-col fade-in-right">
+        <p class="section-label">05 · Gamme</p>
+        <h2 class="section-title">La <em>gamme</em> de produits</h2>
+        <p class="section-body">Une sélection réduite de pièces classiques et commerciales, complétée par des salades fraîches partageant les mêmes ingrédients pour simplifier la production et élargir la clientèle.</p>
+        <div class="concept-pills">
+          <span class="pill">🍣 Sushi — Ligne principale</span>
+          <span class="pill">🐟 Salade thon / saumon</span>
+          <span class="pill">🍗 Salade poulet</span>
+          <span class="pill">Image santé renforcée</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODES DE VENTE ===== -->
+<section class="vente-section">
+  <div class="container">
+    <div class="vente-grid">
+      <div class="vente-content fade-in-left">
+        <p class="section-label">06 · Modes de vente</p>
+        <h2 class="section-title">Trois <em>formats</em> complémentaires</h2>
+        <p class="section-body" style="color:rgba(255,255,255,0.55);">La proposition permet plusieurs formats adaptés à chaque moment et chaque client du Complexe Havana.</p>
+        <div class="vente-modes">
+          <div class="vente-mode">
+            <span class="vm-num">01</span>
+            <div class="vm-content">
+              <h4>Pour emporter / Livraison</h4>
+              <p>Packaging conçu et adapté · Vente rapide · Possibilité de commandes</p>
+            </div>
+          </div>
+          <div class="vente-mode">
+            <span class="vm-num">02</span>
+            <div class="vm-content">
+              <h4>Points de vente sur le site</h4>
+              <p>Cantine · Mojito Bar · Plage · Présence dans tout le complexe</p>
+            </div>
+          </div>
+          <div class="vente-mode">
+            <span class="vm-num">03</span>
+            <div class="vm-content">
+              <h4>Expérience gastronomique</h4>
+              <p>Service en soirée · Tables sur le deck · Ambiance soignée · Expérience exclusive</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vente-image fade-in-right">
+        <img src="assets/image_05.jpg" alt="Exibidor Sushi Havana">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPÉRIENCE INTÉGRÉE ===== -->
+<section class="experience-section">
+  <div class="container">
+    <div class="experience-fullimg fade-in">
+      <img src="assets/image_06.jpg" alt="Expérience Sushi Havana événement">
+      <div class="experience-fullimg-caption">L'expérience Sushi Havana — là où la gastronomie rencontre la nature</div>
+    </div>
+    <div class="experience-grid">
+      <div class="fade-in-left">
+        <p class="section-label">07 · Expérience intégrée</p>
+        <h2 class="section-title">Plus qu'un repas — une <em>expérience</em></h2>
+        <p class="section-body">Il est envisagé de développer une expérience plus complète, intégrant sushi, ambiance et environnement naturel. Cela permet de positionner la proposition non seulement comme une offre alimentaire, mais comme une expérience au sein du camping.</p>
+        <ul class="experience-list">
+          <li>Sushi · Ambiance · Environnement naturel (lac / forêt)</li>
+          <li>Possibilité de lien avec des services comme les massages</li>
+          <li>Service en soirée sur le deck face au lac</li>
+          <li>Contenu attractif pour les réseaux sociaux</li>
+          <li>Élément d'identité contemporaine du complexe</li>
+        </ul>
+      </div>
+      <div class="experience-image fade-in-right">
+        <img src="assets/image_07.jpg" alt="Spa et massages Havana">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ESPACES ===== -->
+<section class="espaces-section">
+  <div class="container">
+    <div class="espaces-header fade-in">
+      <p class="section-label">08 · Espaces d'implantation</p>
+      <h2 class="section-title" style="color:white;">Partout dans <em style="color:#7ecfc0;">le complexe</em></h2>
+    </div>
+    <div class="espaces-grid fade-in">
+      <div class="espace-item">
+        <div class="espace-icon">🏠</div>
+        <div class="espace-name">Madera</div>
+        <div class="espace-desc">Base opérationnelle principale</div>
+      </div>
+      <div class="espace-item">
+        <div class="espace-icon">🌊</div>
+        <div class="espace-name">Cabane de massage</div>
+        <div class="espace-desc">Production + expérience en soirée face au lac</div>
+      </div>
+      <div class="espace-item">
+        <div class="espace-icon">🏖️</div>
+        <div class="espace-name">Plage</div>
+        <div class="espace-desc">Vente de jour · Point mobile</div>
+      </div>
+      <div class="espace-item">
+        <div class="espace-icon">🍽️</div>
+        <div class="espace-name">Cantine</div>
+        <div class="espace-desc">Point de vente + réfrigérateur vitrine</div>
+      </div>
+      <div class="espace-item">
+        <div class="espace-icon">🍹</div>
+        <div class="espace-name">Mojito Bar</div>
+        <div class="espace-desc">Intégration commerciale premium</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTION ===== -->
+<section class="production-section">
+  <div class="container">
+    <div class="production-grid">
+      <div class="production-image fade-in-left">
+        <img src="assets/image_08.jpg" alt="Production Sushi Havana">
+      </div>
+      <div class="fade-in-right">
+        <p class="section-label">09 · Production & Opération</p>
+        <h2 class="section-title">Légère, <em>flexible</em> et sans friction</h2>
+        <p class="section-body">L'un des grands avantages du sushi est qu'il ne nécessite pas de cuisson, ne génère pas d'odeurs, et ne requiert pas une cuisine traditionnelle. Les seules exigences sont la chaîne de froid constante et une hygiène stricte.</p>
+        <div class="avantages-grid">
+          <div class="avantage-item">
+            <h5>Sans cuisson</h5>
+            <p>Aucune installation de cuisine complexe requise</p>
+          </div>
+          <div class="avantage-item">
+            <h5>Sans odeurs</h5>
+            <p>Compatible avec tous les espaces du site</p>
+          </div>
+          <div class="avantage-item">
+            <h5>Chaîne de froid</h5>
+            <p>Condition principale pour la qualité et la sécurité</p>
+          </div>
+          <div class="avantage-item">
+            <h5>Installation flexible</h5>
+            <p>Terrasse, intérieur, mobile — partout possible</p>
+          </div>
+          <div class="avantage-item">
+            <h5>Standardisable</h5>
+            <p>Production reproductible et constante</p>
+          </div>
+          <div class="avantage-item">
+            <h5>Faible infrastructure</h5>
+            <p>Investissement initial limité</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ÉTAPES ===== -->
+<section class="etapes-section">
+  <div class="container">
+    <div class="etapes-header fade-in">
+      <p class="section-label">12 · Développement par étapes</p>
+      <h2 class="section-title" style="color:white;">Le chemin vers le <em style="color:#7ecfc0;">lancement</em></h2>
+    </div>
+    <div class="etapes-timeline">
+      <div class="etape-item fade-in">
+        <div class="etape-num">1</div>
+        <div class="etape-title">Recherche & Références</div>
+        <div class="etape-desc">Étude du marché et des meilleures pratiques</div>
+      </div>
+      <div class="etape-item fade-in">
+        <div class="etape-num">2</div>
+        <div class="etape-title">Tests de Produits</div>
+        <div class="etape-desc">Validation des recettes et de la qualité</div>
+      </div>
+      <div class="etape-item fade-in">
+        <div class="etape-num">3</div>
+        <div class="etape-title">Définition du Menu</div>
+        <div class="etape-desc">Sélection finale des variétés</div>
+      </div>
+      <div class="etape-item fade-in">
+        <div class="etape-num">4</div>
+        <div class="etape-title">Identité & Expérience</div>
+        <div class="etape-desc">Création du branding et de l'ambiance</div>
+      </div>
+      <div class="etape-item fade-in">
+        <div class="etape-num">5</div>
+        <div class="etape-title">Packaging</div>
+        <div class="etape-desc">Développement des boîtes et du matériel</div>
+      </div>
+      <div class="etape-item fade-in">
+        <div class="etape-num">6</div>
+        <div class="etape-title">Mise en place</div>
+        <div class="etape-desc">Lancement et phase test initiale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DÉFIS & POTENTIEL ===== -->
+<section class="defis-section">
+  <div class="container">
+    <div class="defis-grid">
+      <div class="fade-in-left">
+        <p class="section-label">11 · Défis à considérer</p>
+        <h2 class="section-title">Des défis <em>maîtrisables</em></h2>
+        <ul class="defis-list">
+          <li><span class="defi-icon">◈</span> Disponibilité du personnel</li>
+          <li><span class="defi-icon">◈</span> Espace de travail adéquat</li>
+          <li><span class="defi-icon">◈</span> Gestion de la chaleur en saison</li>
+          <li><span class="defi-icon">◈</span> Approvisionnement en produits frais</li>
+          <li><span class="defi-icon">◈</span> Validation de l'acceptation par la clientèle</li>
+        </ul>
+      </div>
+      <div class="potentiel-box fade-in-right">
+        <p class="section-label">13 · Potentiel</p>
+        <h3>Un projet au <em>fort potentiel</em></h3>
+        <ul class="potentiel-list">
+          <li>Une nouvelle source de revenus significative</li>
+          <li>Une expérience distinctive au sein du camping</li>
+          <li>Un contenu attractif pour les réseaux sociaux</li>
+          <li>Un élément d'identité contemporaine du complexe</li>
+          <li>Intégration naturelle dans la dynamique globale du complexe</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ÉQUIPE ===== -->
+<section class="equipe-section">
+  <div class="container">
+    <p class="section-label" style="justify-content:center;">12 · Équipe & Faisabilité</p>
+    <h2 class="section-title" style="text-align:center;">Le projet est porté par</h2>
+    <div class="equipe-names fade-in">Daniela & Sebastián</div>
+    <p class="equipe-body fade-in">Actuellement impliqués dans plusieurs activités et projets au sein du Complexe Havana, ce projet est envisagé selon une logique flexible et progressive — développé de manière complémentaire aux autres activités, en organisant les horaires et les responsabilités de façon efficace.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="padding:0; background:#1a140a; position:relative; overflow:hidden;">
+  <img src="assets/image_09.png" alt="Sushi Havana"
+    style="width:100%; display:block; max-height:340px; object-fit:cover; object-position:center; opacity:0.95;">
+  <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(10,8,4,0.72) 0%, rgba(10,8,4,0.15) 60%, transparent 100%); pointer-events:none;"></div>
+  <div style="position:absolute; bottom:0; left:0; right:0; text-align:center; padding:2rem 2rem 2.5rem; z-index:2;">
+    <p style="font-family:Montserrat,sans-serif; font-size:0.7rem; font-weight:500; letter-spacing:0.35em; text-transform:uppercase; color:rgba(255,255,255,0.75); margin:0; text-shadow:0 2px 10px rgba(0,0,0,0.5);">The Havana Tropical Experience &nbsp;·&nbsp; Complexe Havana</p>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
